@@ -112,8 +112,8 @@ export function Nav() {
                 transition={{ delay: 0.35 }}
                 className="mt-16 flex flex-col md:flex-row md:items-center gap-6 md:gap-12"
               >
-                <a href="mailto:hello@samwhite.dev" className="link-draw">
-                  hello@samwhite.dev
+                <a href="mailto:hello@samwht.co" className="link-draw">
+                  hello@samwht.co
                 </a>
                 <span className="type-label text-ink-muted">
                   Process · AI · Engineering

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://samwht.co'),
   title: 'Sam White — Process Optimiser · AI Consultant · Engineer',
   description:
     'Independent consultant helping businesses streamline operations and build AI-powered products.',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     title: 'Sam White — Process Optimiser · AI Consultant · Engineer',
     description: 'Diagnose broken workflows. Ship production software.',
     type: 'website',
+    url: 'https://samwht.co',
   },
 };
 

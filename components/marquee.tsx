@@ -3,7 +3,6 @@ const items = [
   'AI consulting',
   'Full-stack engineering',
   'ReputIQ',
-  'FleetPulse',
   'CapturedInLife',
   'Overheat',
   'TradeReady Media',

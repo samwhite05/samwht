@@ -33,14 +33,14 @@ export function Contact() {
             className="flex flex-col gap-8"
           >
             <a
-              href="mailto:hello@samwhite.dev"
+              href="mailto:hello@samwht.co"
               className="group block border-b border-invert pb-6"
             >
               <span className="type-label text-paper-dim block mb-3">
                 Email
               </span>
               <span className="type-email text-paper group-hover:text-flame transition-colors duration-300">
-                hello@samwhite.dev
+                hello@samwht.co
               </span>
             </a>
 
