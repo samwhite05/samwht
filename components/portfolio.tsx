@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolio } from '@/lib/data';
 import { SectionLabel } from '@/components/section-label';
@@ -87,7 +88,7 @@ export function Portfolio() {
                       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-16 py-8 md:py-12 pl-12 md:pl-20 border-b border-invert">
+                      <div className="grid lg:grid-cols-[1fr_1.35fr] gap-8 lg:gap-12 py-8 md:py-12 pl-12 md:pl-20 border-b border-invert">
                         <div>
                           <p className="type-label text-paper-dim mb-3 md:hidden">
                             {project.category}
@@ -97,6 +98,23 @@ export function Portfolio() {
                           </p>
                           <p className="text-paper text-sm md:text-base leading-relaxed mb-8">
                             {project.description}
+                          </p>
+                          <ul className="space-y-4 mb-8">
+                            {project.highlights.map((h) => (
+                              <li
+                                key={h}
+                                className="flex gap-4 text-sm md:text-base text-paper-dim"
+                              >
+                                <span
+                                  className="w-8 h-px mt-3 shrink-0"
+                                  style={{ backgroundColor: project.accent }}
+                                />
+                                {h}
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="type-label text-paper-dim leading-loose mb-8">
+                            {project.tags.join(' · ')}
                           </p>
                           {project.url && (
                             <a
@@ -112,24 +130,15 @@ export function Portfolio() {
                           )}
                         </div>
 
-                        <div>
-                          <ul className="space-y-4 mb-8">
-                            {project.highlights.map((h) => (
-                              <li
-                                key={h}
-                                className="flex gap-4 text-sm md:text-base text-paper-dim"
-                              >
-                                <span
-                                  className="w-8 h-px mt-3 shrink-0"
-                                  style={{ backgroundColor: project.accent }}
-                                />
-                                {h}
-                              </li>
-                            ))}
-                          </ul>
-                          <p className="type-label text-paper-dim leading-loose">
-                            {project.tags.join(' · ')}
-                          </p>
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-night ring-1 ring-invert-border">
+                          <Image
+                            src={project.image}
+                            alt={`${project.name} product screenshot`}
+                            fill
+                            className="object-cover object-top"
+                            sizes="(max-width: 1024px) 100vw, 55vw"
+                            priority={i === 0}
+                          />
                         </div>
                       </div>
                     </motion.div>

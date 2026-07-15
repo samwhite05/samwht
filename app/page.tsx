@@ -1,6 +1,5 @@
 import { Nav } from '@/components/nav';
 import { Hero } from '@/components/hero';
-import { Marquee } from '@/components/marquee';
 import { Services } from '@/components/services';
 import { Portfolio } from '@/components/portfolio';
 import { Process } from '@/components/process';
@@ -13,7 +12,6 @@ export default function HomePage() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <Services />
         <Portfolio />
         <Process />

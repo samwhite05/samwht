@@ -8,6 +8,7 @@ export type PortfolioProject = {
   accent: string;
   highlights: string[];
   url?: string;
+  image: string;
 };
 
 export const services = [
@@ -53,6 +54,7 @@ export const portfolio: PortfolioProject[] = [
       'Google Business Profile integration',
     ],
     url: 'https://reputiq.co',
+    image: '/portfolio/reputiq.png',
   },
   {
     id: 'capturedinlife',
@@ -68,6 +70,8 @@ export const portfolio: PortfolioProject[] = [
       'Presigned upload pipeline with AI processing',
       'Whitelabel gallery branding per photographer',
     ],
+    url: 'https://capturedinlife.com',
+    image: '/portfolio/capturedinlife.png',
   },
   {
     id: 'overheat',
@@ -83,6 +87,8 @@ export const portfolio: PortfolioProject[] = [
       'Discord webhook bot with slash commands',
       '40+ achievement system with power ratings',
     ],
+    url: 'https://overheat.live',
+    image: '/portfolio/overheat.png',
   },
   {
     id: 'tradereadymedia',
@@ -99,6 +105,7 @@ export const portfolio: PortfolioProject[] = [
       'Motion-rich marketing with scroll parallax',
     ],
     url: 'https://tradereadymedia.com',
+    image: '/portfolio/tradereadymedia.png',
   },
   {
     id: 'bigchange',
@@ -114,6 +121,7 @@ export const portfolio: PortfolioProject[] = [
       'Real-time dispatch with van click-select',
       'Unlimited quote text — no character limits',
     ],
+    image: '/portfolio/bigchange.png',
   },
 ];
 
