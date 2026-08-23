@@ -374,6 +374,28 @@ textarea.ts-input {
   cursor: pointer;
 }
 
+.ts-switch-quiet {
+  color: var(--ts-faint);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ts-switch-quiet .ts-switch-track {
+  width: 32px;
+  height: 18px;
+  background: #e5e7eb;
+}
+
+.ts-switch-quiet .ts-switch-thumb {
+  width: 14px;
+  height: 14px;
+  box-shadow: none;
+}
+
+.ts-switch-quiet .ts-switch-track.is-on .ts-switch-thumb {
+  transform: translateX(14px);
+}
+
 .ts-switch-track {
   width: 36px;
   height: 20px;

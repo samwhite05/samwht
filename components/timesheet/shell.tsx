@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CalendarDays, Clock, FileText, FolderKanban, Settings } from 'lucide-react';
 import { logout } from '@/lib/timesheet/actions';
-import { MoneyToggle } from './money-toggle';
 
 const groups = [
   {
@@ -61,7 +60,6 @@ export function TimesheetShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="ts-sidebar-foot">
-          <MoneyToggle />
           <form action={logout}>
             <button type="submit" className="ts-btn" style={{ width: '100%' }}>
               Lock

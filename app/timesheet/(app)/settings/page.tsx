@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { MoneyToggle } from '@/components/timesheet/money-toggle';
 import { useTimesheet } from '@/components/timesheet/provider';
 import { downloadText } from '@/lib/timesheet/download';
 import { parseImportedStore, updateSettings } from '@/lib/timesheet/store';
@@ -112,6 +113,10 @@ export default function SettingsPage() {
             }}
           />
         </div>
+      </div>
+
+      <div className="mt-10 max-w-xl">
+        <MoneyToggle />
       </div>
     </>
   );

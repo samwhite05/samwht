@@ -115,9 +115,7 @@ export default function InvoiceDetailPage() {
             ) : null}
             <p className="text-xl font-semibold tracking-tight">Total {formatMoney(totals.gross, project.currency)}</p>
           </div>
-        ) : (
-          <p className="mt-6 text-sm ts-muted">Rates hidden</p>
-        )}
+        ) : null}
         {invoice.notes ? <p className="mt-8 text-sm ts-muted">{invoice.notes}</p> : null}
         {store.settings.paymentDetails ? (
           <div className="mt-8">

@@ -11,7 +11,7 @@ type Props = {
 };
 
 export function ProjectForm({ project, onDone }: Props) {
-  const { store, update } = useTimesheet();
+  const { store, update, showMoney } = useTimesheet();
   const [name, setName] = useState(project?.name ?? '');
   const [clientName, setClientName] = useState(project?.clientName ?? '');
   const [clientEmail, setClientEmail] = useState(project?.clientEmail ?? '');
@@ -49,35 +49,37 @@ export function ProjectForm({ project, onDone }: Props) {
         <span>Client</span>
         <input className="ts-input" value={clientName} onChange={(event) => setClientName(event.target.value)} required />
       </label>
-      <div className="grid gap-5 md:grid-cols-2">
-        <label className="ts-field">
-          <span>Client email</span>
-          <input className="ts-input" value={clientEmail} onChange={(event) => setClientEmail(event.target.value)} />
-        </label>
-        <label className="ts-field">
-          <span>Currency</span>
-          <select className="ts-input" value={currency} onChange={(event) => setCurrency(event.target.value)}>
-            {['GBP', 'EUR', 'USD'].map((code) => (
-              <option key={code}>{code}</option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <label className="ts-field">
+        <span>Client email</span>
+        <input className="ts-input" value={clientEmail} onChange={(event) => setClientEmail(event.target.value)} />
+      </label>
       <label className="ts-field">
         <span>Client address</span>
         <textarea className="ts-input min-h-24" value={clientAddress} onChange={(event) => setClientAddress(event.target.value)} />
       </label>
-      <label className="ts-field">
-        <span>Hourly rate</span>
-        <input
-          className="ts-input"
-          inputMode="decimal"
-          placeholder="0.00"
-          value={rate}
-          onChange={(event) => setRate(event.target.value)}
-          required
-        />
-      </label>
+      {showMoney ? (
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="ts-field">
+            <span>Hourly rate</span>
+            <input
+              className="ts-input"
+              inputMode="decimal"
+              placeholder="0.00"
+              value={rate}
+              onChange={(event) => setRate(event.target.value)}
+              required
+            />
+          </label>
+          <label className="ts-field">
+            <span>Currency</span>
+            <select className="ts-input" value={currency} onChange={(event) => setCurrency(event.target.value)}>
+              {['GBP', 'EUR', 'USD'].map((code) => (
+                <option key={code}>{code}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ) : null}
       <label className="ts-field">
         <span>Notes</span>
         <textarea className="ts-input min-h-24" value={notes} onChange={(event) => setNotes(event.target.value)} />

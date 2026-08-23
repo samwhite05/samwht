@@ -147,11 +147,7 @@ export function WeekBoard({ initialWeek }: { initialWeek?: string }) {
             <div className="ts-card ts-panel space-y-3">
               <p className="ts-kicker">This week</p>
               <p className="text-2xl font-semibold tracking-tight">{formatMinutes(weekMinutes)}</p>
-              {showMoney ? (
-                <p className="ts-badge">{formatMoney(weekMoney)}</p>
-              ) : (
-                <p className="text-sm ts-muted">Rates hidden</p>
-              )}
+              {showMoney ? <p className="ts-badge">{formatMoney(weekMoney)}</p> : null}
             </div>
           </aside>
         </div>

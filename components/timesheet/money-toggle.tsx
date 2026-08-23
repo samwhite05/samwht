@@ -8,7 +8,7 @@ export function MoneyToggle() {
   return (
     <button
       type="button"
-      className="ts-switch"
+      className="ts-switch ts-switch-quiet"
       onClick={() => setShowMoney(!showMoney)}
       aria-pressed={showMoney}
     >
