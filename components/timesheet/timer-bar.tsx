@@ -39,25 +39,26 @@ export function TimerBar() {
   return (
     <section className="ts-card ts-panel">
       {running && project ? (
-        <div className="space-y-4">
-          <p className="ts-kicker">Running</p>
-          <p className="text-3xl font-semibold tabular-nums tracking-tight" style={{ color: '#2563eb' }}>
-            {elapsedClock(running.startedAt, now)}
-          </p>
-          <p className="text-sm ts-muted">
-            {project.name}
-            {running.description ? ` · ${running.description}` : ''}
-            {showMoney
-              ? ` · ${formatMoney(amountForMinutes(minutes, project.hourlyRatePence), project.currency)}`
-              : ''}
-          </p>
+        <div className="ts-timer-running">
+          <div>
+            <p className="ts-kicker">Running</p>
+            <p className="text-3xl font-semibold tabular-nums tracking-tight" style={{ color: '#2563eb' }}>
+              {elapsedClock(running.startedAt, now)}
+            </p>
+            <p className="mt-1 text-sm ts-muted">
+              {project.name}
+              {running.description ? ` · ${running.description}` : ''}
+              {showMoney
+                ? ` · ${formatMoney(amountForMinutes(minutes, project.hourlyRatePence), project.currency)}`
+                : ''}
+            </p>
+          </div>
           <button type="button" className="ts-btn ts-btn-primary" onClick={() => update(stopRunning)}>
             Stop timer
           </button>
         </div>
       ) : (
         <form
-          className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
             if (!projectId) return;
@@ -66,28 +67,30 @@ export function TimerBar() {
           }}
         >
           <p className="ts-kicker">Timer</p>
-          <label className="ts-field">
-            <span>Project</span>
-            <select className="ts-input" value={projectId} onChange={(event) => setProjectId(event.target.value)}>
-              {projects.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="ts-field">
-            <span>What are you doing</span>
-            <input
-              className="ts-input"
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              placeholder="Optional note"
-            />
-          </label>
-          <button type="submit" className="ts-btn ts-btn-primary" style={{ width: '100%' }}>
-            Start timer
-          </button>
+          <div className="ts-timer-row">
+            <label className="ts-field">
+              <span>Project</span>
+              <select className="ts-input" value={projectId} onChange={(event) => setProjectId(event.target.value)}>
+                {projects.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="ts-field">
+              <span>What are you doing</span>
+              <input
+                className="ts-input"
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="Optional note"
+              />
+            </label>
+            <button type="submit" className="ts-btn ts-btn-primary">
+              Start timer
+            </button>
+          </div>
         </form>
       )}
     </section>

@@ -85,6 +85,14 @@ export function WeekBoard({ initialWeek }: { initialWeek?: string }) {
         </div>
       ) : (
         <div className="ts-week">
+          <aside className="ts-rail">
+            <TimerBar />
+            <div className="ts-card ts-panel space-y-3">
+              <p className="ts-kicker">This week</p>
+              <p className="text-2xl font-semibold tracking-tight">{formatMinutes(weekMinutes)}</p>
+              {showMoney ? <p className="ts-badge">{formatMoney(weekMoney)}</p> : null}
+            </div>
+          </aside>
           <div className="ts-card ts-days overflow-hidden">
             {days.map((date) => {
               const heading = formatDayHeading(date);
@@ -142,14 +150,6 @@ export function WeekBoard({ initialWeek }: { initialWeek?: string }) {
               );
             })}
           </div>
-          <aside className="ts-rail">
-            <TimerBar />
-            <div className="ts-card ts-panel space-y-3">
-              <p className="ts-kicker">This week</p>
-              <p className="text-2xl font-semibold tracking-tight">{formatMinutes(weekMinutes)}</p>
-              {showMoney ? <p className="ts-badge">{formatMoney(weekMoney)}</p> : null}
-            </div>
-          </aside>
         </div>
       )}
 
