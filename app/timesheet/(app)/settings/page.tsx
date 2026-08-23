@@ -40,6 +40,20 @@ export default function SettingsPage() {
         </label>
         <div className="grid gap-5 md:grid-cols-2">
           <label className="ts-field">
+            <span>Trading as</span>
+            <input className="ts-input" value={settings.tradingAs} onChange={(event) => patch('tradingAs', event.target.value)} />
+          </label>
+          <label className="ts-field">
+            <span>Legal status</span>
+            <input className="ts-input" value={settings.legalStatus} onChange={(event) => patch('legalStatus', event.target.value)} />
+          </label>
+        </div>
+        <label className="ts-field">
+          <span>Website</span>
+          <input className="ts-input" value={settings.website} onChange={(event) => patch('website', event.target.value)} />
+        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="ts-field">
             <span>VAT number</span>
             <input className="ts-input" value={settings.vatNumber} onChange={(event) => patch('vatNumber', event.target.value)} />
           </label>
@@ -54,11 +68,59 @@ export default function SettingsPage() {
           </label>
         </div>
         <label className="ts-field">
-          <span>Payment details</span>
+          <span>Payment notes</span>
           <textarea
             className="ts-input min-h-24"
             value={settings.paymentDetails}
             onChange={(event) => patch('paymentDetails', event.target.value)}
+          />
+        </label>
+        <label className="ts-field">
+          <span>Bank transfer label</span>
+          <input
+            className="ts-input"
+            value={settings.bankTransferLabel}
+            onChange={(event) => patch('bankTransferLabel', event.target.value)}
+          />
+        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="ts-field">
+            <span>Beneficiary</span>
+            <input
+              className="ts-input"
+              value={settings.bankBeneficiary}
+              onChange={(event) => patch('bankBeneficiary', event.target.value)}
+            />
+          </label>
+          <label className="ts-field">
+            <span>Bank name</span>
+            <input className="ts-input" value={settings.bankName} onChange={(event) => patch('bankName', event.target.value)} />
+          </label>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="ts-field">
+            <span>Sort code</span>
+            <input
+              className="ts-input"
+              value={settings.bankSortCode}
+              onChange={(event) => patch('bankSortCode', event.target.value)}
+            />
+          </label>
+          <label className="ts-field">
+            <span>Account number</span>
+            <input
+              className="ts-input"
+              value={settings.bankAccountNumber}
+              onChange={(event) => patch('bankAccountNumber', event.target.value)}
+            />
+          </label>
+        </div>
+        <label className="ts-field">
+          <span>Bank address</span>
+          <textarea
+            className="ts-input min-h-24"
+            value={settings.bankAddress}
+            onChange={(event) => patch('bankAddress', event.target.value)}
           />
         </label>
         <div className="grid gap-5 md:grid-cols-2">

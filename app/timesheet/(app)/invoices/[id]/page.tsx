@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { pdf } from '@react-pdf/renderer';
 import { InvoicePdf } from '@/components/timesheet/invoice-pdf';
 import { useTimesheet } from '@/components/timesheet/provider';
-import { formatLongDate, formatMinutes } from '@/lib/timesheet/dates';
+import { formatInvoiceDate, formatMinutes } from '@/lib/timesheet/dates';
 import { downloadPdf } from '@/lib/timesheet/download';
 import { formatMoney } from '@/lib/timesheet/money';
 import { deleteInvoice, invoiceTotals, projectById } from '@/lib/timesheet/store';
@@ -69,60 +69,122 @@ export default function InvoiceDetailPage() {
         </button>
       </div>
 
-      <section className="ts-card ts-panel max-w-3xl">
-        <div className="flex flex-col gap-8 md:flex-row md:justify-between">
-          <div>
-            <p className="ts-kicker">From</p>
-            <p className="text-xl font-semibold tracking-tight">{store.settings.name}</p>
-            <p className="text-sm ts-muted">{store.settings.email}</p>
-            {store.settings.address ? (
-              <p className="whitespace-pre-line text-sm ts-muted">{store.settings.address}</p>
-            ) : null}
-          </div>
-          <div className="md:text-right">
-            <p className="text-xl font-semibold tracking-tight">Invoice</p>
-            <p className="mt-2 text-sm">{invoice.number}</p>
-            <p className="text-sm ts-muted">Issued {formatLongDate(invoice.issuedOn)}</p>
-            <p className="text-sm ts-muted">Due {formatLongDate(invoice.dueOn)}</p>
-          </div>
-        </div>
-        <div className="my-8 h-px" style={{ background: '#e5e7eb' }} />
-        <div>
-          <p className="ts-kicker">Bill to</p>
-          <p>{project.clientName}</p>
-          {project.clientAddress ? (
-            <p className="whitespace-pre-line text-sm ts-muted">{project.clientAddress}</p>
-          ) : null}
-        </div>
-        <div className="mt-8">
-          {invoice.lines.map((line) => (
-            <div key={line.id} className="flex items-baseline justify-between gap-4 border-b py-3" style={{ borderColor: '#e5e7eb' }}>
-              <p className="text-sm">{line.description}</p>
-              <p className="shrink-0 text-sm ts-muted">
-                {formatMinutes(line.minutes)}
-                {showMoney ? ` · ${formatMoney(line.amountPence, project.currency)}` : ''}
+      <section className="inv">
+        <div className="inv-head">
+          <div className="inv-brand">
+            <span className="inv-mark">SW</span>
+            <div>
+              <p className="inv-brand-name">{(store.settings.tradingAs || 'SW Inc').toUpperCase()}</p>
+              <p className="inv-brand-sub">
+                {store.settings.name}
+                {store.settings.legalStatus ? ` · ${store.settings.legalStatus}` : ''}
               </p>
             </div>
-          ))}
+          </div>
+          <div className="inv-meta">
+            <p className="inv-title">Invoice</p>
+            <p className="inv-number">{invoice.number}</p>
+            <p className="inv-date">{formatInvoiceDate(invoice.issuedOn)}</p>
+          </div>
         </div>
-        {showMoney ? (
-          <div className="mt-6 space-y-2 text-right">
-            <p>Subtotal {formatMoney(totals.net, project.currency)}</p>
-            {invoice.vatPercent > 0 ? (
-              <p>
-                VAT {invoice.vatPercent}% {formatMoney(totals.vat, project.currency)}
-              </p>
+
+        <div className="inv-cards">
+          <div className="inv-card">
+            <p className="inv-kicker">From</p>
+            <p className="inv-name">{store.settings.name}</p>
+            <p className="inv-sub">
+              {[store.settings.tradingAs ? `trading as ${store.settings.tradingAs}` : '', store.settings.legalStatus]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+            {store.settings.address ? (
+              <p className="inv-lines">{store.settings.address}</p>
             ) : null}
-            <p className="text-xl font-semibold tracking-tight">Total {formatMoney(totals.gross, project.currency)}</p>
+            {store.settings.website ? <p className="inv-lines">{store.settings.website}</p> : null}
+          </div>
+          <div className="inv-card">
+            <p className="inv-kicker">Bill to</p>
+            <p className="inv-name">{project.clientName}</p>
+            <p className="inv-sub">
+              {project.clientCompanyNumber ? `Company number ${project.clientCompanyNumber}` : project.name}
+            </p>
+            {project.clientAddress ? <p className="inv-lines">{project.clientAddress}</p> : null}
+          </div>
+        </div>
+
+        <div className="inv-table-head">
+          <span>Description</span>
+          <span>Amount</span>
+        </div>
+        {invoice.lines.map((line) => (
+          <div key={line.id} className="inv-item">
+            <div>
+              <p className="inv-item-title">{line.description}</p>
+              <p className="inv-item-meta">
+                {[line.date ? formatInvoiceDate(line.date) : null, formatMinutes(line.minutes)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </div>
+            {showMoney ? <p className="inv-item-amt">{formatMoney(line.amountPence, project.currency)}</p> : null}
+          </div>
+        ))}
+        {invoice.notes ? <p className="inv-notes">{invoice.notes}</p> : null}
+
+        {showMoney ? (
+          <div className="inv-totals">
+            <div className="inv-total-row">
+              <span>Subtotal</span>
+              <span>{formatMoney(totals.net, project.currency)}</span>
+            </div>
+            <div className="inv-total-row">
+              <span>VAT</span>
+              <span>{invoice.vatPercent > 0 ? formatMoney(totals.vat, project.currency) : 'Not applicable'}</span>
+            </div>
+            <div className="inv-total-bar">
+              <span>Total</span>
+              <span>{formatMoney(totals.gross, project.currency)}</span>
+            </div>
           </div>
         ) : null}
-        {invoice.notes ? <p className="mt-8 text-sm ts-muted">{invoice.notes}</p> : null}
-        {store.settings.paymentDetails ? (
-          <div className="mt-8">
-            <p className="ts-kicker">Payment</p>
-            <p className="whitespace-pre-line text-sm">{store.settings.paymentDetails}</p>
+
+        {store.settings.bankAccountNumber || store.settings.paymentDetails ? (
+          <div className="inv-bank">
+            <p className="inv-kicker">Bank details</p>
+            {store.settings.bankTransferLabel ? <p className="inv-sub">{store.settings.bankTransferLabel}</p> : null}
+            {store.settings.bankAccountNumber ? (
+              <div className="inv-bank-grid">
+                <div>
+                  <p className="inv-kicker">Beneficiary</p>
+                  <p className="inv-name">{store.settings.bankBeneficiary || store.settings.name}</p>
+                </div>
+                <div>
+                  <p className="inv-kicker">Sort code</p>
+                  <p className="inv-accent">{store.settings.bankSortCode}</p>
+                </div>
+                <div>
+                  <p className="inv-kicker">Account no.</p>
+                  <p className="inv-accent">{store.settings.bankAccountNumber}</p>
+                </div>
+                <div>
+                  <p className="inv-kicker">Bank</p>
+                  <p className="inv-name">{store.settings.bankName}</p>
+                  {store.settings.bankAddress ? <p className="inv-lines">{store.settings.bankAddress}</p> : null}
+                </div>
+              </div>
+            ) : (
+              <p className="inv-lines">{store.settings.paymentDetails}</p>
+            )}
           </div>
         ) : null}
+
+        <p className="inv-disclaimer">
+          {invoice.vatPercent > 0
+            ? store.settings.vatNumber
+              ? `VAT number ${store.settings.vatNumber}.`
+              : ''
+            : `VAT is not charged. ${store.settings.name}${store.settings.tradingAs ? ` trading as ${store.settings.tradingAs}` : ''} is not registered for VAT.`}
+        </p>
       </section>
     </>
   );

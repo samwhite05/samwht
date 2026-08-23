@@ -16,6 +16,7 @@ export function ProjectForm({ project, onDone }: Props) {
   const [clientName, setClientName] = useState(project?.clientName ?? '');
   const [clientEmail, setClientEmail] = useState(project?.clientEmail ?? '');
   const [clientAddress, setClientAddress] = useState(project?.clientAddress ?? '');
+  const [clientCompanyNumber, setClientCompanyNumber] = useState(project?.clientCompanyNumber ?? '');
   const [rate, setRate] = useState(project ? penceToPoundsInput(project.hourlyRatePence) : '');
   const [currency, setCurrency] = useState(project?.currency ?? store.settings.defaultCurrency);
   const [notes, setNotes] = useState(project?.notes ?? '');
@@ -33,6 +34,7 @@ export function ProjectForm({ project, onDone }: Props) {
             clientName,
             clientEmail,
             clientAddress,
+            clientCompanyNumber,
             hourlyRatePence: parsePoundsToPence(rate),
             currency,
             notes,
@@ -52,6 +54,14 @@ export function ProjectForm({ project, onDone }: Props) {
       <label className="ts-field">
         <span>Client email</span>
         <input className="ts-input" value={clientEmail} onChange={(event) => setClientEmail(event.target.value)} />
+      </label>
+      <label className="ts-field">
+        <span>Company number</span>
+        <input
+          className="ts-input"
+          value={clientCompanyNumber}
+          onChange={(event) => setClientCompanyNumber(event.target.value)}
+        />
       </label>
       <label className="ts-field">
         <span>Client address</span>

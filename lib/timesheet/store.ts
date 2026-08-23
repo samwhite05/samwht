@@ -15,9 +15,18 @@ export type Settings = {
   email: string;
   phone: string;
   address: string;
+  tradingAs: string;
+  legalStatus: string;
+  website: string;
   vatNumber: string;
   vatPercent: number;
   paymentDetails: string;
+  bankTransferLabel: string;
+  bankBeneficiary: string;
+  bankSortCode: string;
+  bankAccountNumber: string;
+  bankName: string;
+  bankAddress: string;
   invoicePrefix: string;
   nextInvoiceNumber: number;
   defaultCurrency: string;
@@ -29,6 +38,7 @@ export type Project = {
   clientName: string;
   clientEmail: string;
   clientAddress: string;
+  clientCompanyNumber: string;
   hourlyRatePence: number;
   currency: string;
   notes: string;
@@ -47,6 +57,7 @@ export type Entry = {
 export type InvoiceLine = {
   id: string;
   entryId: string | null;
+  date?: string;
   description: string;
   minutes: number;
   ratePence: number;
@@ -74,13 +85,22 @@ export type TimesheetStore = {
 };
 
 export const defaultSettings: Settings = {
-  name: 'Sam White',
+  name: 'Samuel White',
   email: 'hello@samwht.co',
   phone: '',
-  address: '',
+  address: '20 Essex Road\nLongfield\nKent DA3 7QL\nUnited Kingdom',
+  tradingAs: 'SW Inc',
+  legalStatus: 'sole trader',
+  website: 'samwht.co',
   vatNumber: '',
   vatPercent: 0,
   paymentDetails: '',
+  bankTransferLabel: 'GBP bank transfer',
+  bankBeneficiary: 'Samuel White',
+  bankSortCode: '04-00-75',
+  bankAccountNumber: '39960862',
+  bankName: 'Revolut Ltd',
+  bankAddress: '30 South Colonnade, London\nE14 5HX',
   invoicePrefix: 'SW',
   nextInvoiceNumber: 1,
   defaultCurrency: 'GBP',
@@ -108,7 +128,7 @@ export function loadStore(): TimesheetStore {
     return {
       version: 1,
       settings: { ...defaultSettings, ...parsed.settings },
-      projects: parsed.projects ?? [],
+      projects: normalizeProjects(parsed.projects ?? []),
       entries: parsed.entries ?? [],
       invoices: parsed.invoices ?? [],
     };
@@ -205,6 +225,7 @@ export function upsertProject(
     clientName: input.clientName.trim(),
     clientEmail: input.clientEmail.trim(),
     clientAddress: input.clientAddress.trim(),
+    clientCompanyNumber: (input.clientCompanyNumber ?? existing?.clientCompanyNumber ?? '').trim(),
     hourlyRatePence: Math.max(0, input.hourlyRatePence),
     currency: input.currency || store.settings.defaultCurrency,
     notes: input.notes.trim(),
@@ -303,7 +324,8 @@ export function createInvoice(
       return {
         id: crypto.randomUUID(),
         entryId: entry.id,
-        description: `${toLondonISODate(new Date(entry.startedAt))} · ${entry.description || project.name}`,
+        date: toLondonISODate(new Date(entry.startedAt)),
+        description: entry.description.trim() || project.name,
         minutes,
         ratePence: project.hourlyRatePence,
         amountPence: amountForMinutes(minutes, project.hourlyRatePence),
@@ -313,7 +335,7 @@ export function createInvoice(
   const invoice: Invoice = {
     id: crypto.randomUUID(),
     projectId: project.id,
-    number: `${store.settings.invoicePrefix}-${String(store.settings.nextInvoiceNumber).padStart(3, '0')}`,
+    number: `${store.settings.invoicePrefix}-${input.issuedOn.slice(0, 4)}-${String(store.settings.nextInvoiceNumber).padStart(3, '0')}`,
     issuedOn: input.issuedOn,
     dueOn: input.dueOn,
     notes: input.notes.trim(),
@@ -375,6 +397,13 @@ export function entriesForCsv(store: TimesheetStore, projectId: string, showMone
   return [header, ...rows].join('\n');
 }
 
+function normalizeProjects(projects: Project[]): Project[] {
+  return projects.map((project) => ({
+    ...project,
+    clientCompanyNumber: project.clientCompanyNumber ?? '',
+  }));
+}
+
 function csv(value: string) {
   if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
   return value;
@@ -387,7 +416,7 @@ export function parseImportedStore(raw: string): TimesheetStore | null {
     return {
       version: 1,
       settings: { ...defaultSettings, ...parsed.settings },
-      projects: parsed.projects ?? [],
+      projects: normalizeProjects(parsed.projects ?? []),
       entries: parsed.entries ?? [],
       invoices: parsed.invoices ?? [],
     };

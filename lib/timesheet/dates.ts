@@ -49,6 +49,14 @@ export function formatLongDate(iso: string): string {
   }).format(parseISODateToUtcNoon(iso));
 }
 
+export function formatInvoiceDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(parseISODateToUtcNoon(iso));
+}
+
 export function formatShortDate(iso: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
